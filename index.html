@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<!--
+    Nama    : Ali Akbar Rafsyandjani
+    NIM     : 25.12.3623
+    Kelas   : SI-05
+
+-->
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Akbar Rafsyandjani - Personal Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --biru-tua: #1a3a5c;
+            --biru-sedang: #2563a8;
+            --teal: #0e8a7d;
+            --teal-muda: #e6f4f2;
+            --abu-muda: #f4f6f8;
+            --teks-utama: #222831;
+            --teks-sekunder: #555f6d;
+            --putih: #ffffff;
+            --border: #d1dce8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 15px;
+            color: var(--teks-utama);
+            background-color: var(--abu-muda);
+            line-height: 1.7;
+        }
+
+        #header-utama {
+            background: linear-gradient(135deg, var(--biru-tua) 0%, var(--biru-sedang) 60%, var(--teal) 100%);
+            color: var(--putih);
+            padding: 22px 0 18px;
+            text-align: center;
+        }
+
+        #header-utama h1 {
+            font-family: 'Lora', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 3px;
+        }
+
+        #header-utama p.tagline {
+            font-size: 0.88rem;
+            opacity: 0.82;
+            font-weight: 300;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        nav.navbar {
+            background-color: var(--biru-tua);
+            padding: 0;
+            border-bottom: 3px solid var(--teal);
+        }
+
+        nav.navbar .nav-link {
+            color: rgba(255, 255, 255, 0.82) !important;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 12px 20px !important;
+            letter-spacing: 0.4px;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        nav.navbar .nav-link:hover,
+        nav.navbar .nav-link.active {
+            color: #fff !important;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        nav.navbar .nav-link.active {
+            border-bottom: 2px solid var(--teal);
+        }
+
+        nav.navbar-brand {
+            display: none;
+        }
+
+        .wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+
+        .card-profil {
+            background: var(--putih);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .foto-profil {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--teal);
+            background-color: #c8dce8;
+            display: block;
+
+        }
+
+        .foto-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid var(--teal);
+            background: linear-gradient(135deg, var(--biru-sedang), var(--teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: #fff;
+            font-family: 'Lora', serif;
+            flex-shrink: 0;
+        }
+
+        .nama-besar {
+            font-family: 'Lora', serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--biru-tua);
+            margin-bottom: 4px;
+        }
+
+        .badge-prodi {
+            display: inline-block;
+            background-color: var(--teal-muda);
+            color: var(--teal);
+            border: 1px solid var(--teal);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 2px 12px;
+            margin-bottom: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        .bio-text {
+            font-size: 0.93rem;
+            color: var(--teks-sekunder);
+            text-align: justify;
+        }
+
+        .bio-text strong {
+            color: var(--biru-tua);
+        }
+
+        .bio-text em {
+            color: var(--teal);
+        }
+
+        .bio-text mark {
+            background-color: #d4f0ec;
+            color: var(--teks-utama);
+            padding: 0 3px;
+            border-radius: 2px;
+        }
+
+        .section-card {
+            background: var(--putih);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+        }
+
+        .section-card h2 {
+            font-family: 'Lora', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--biru-tua);
+            border-left: 4px solid var(--teal);
+            padding-left: 10px;
+            margin-bottom: 16px;
+        }
+
+
+        .list-pendidikan {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .list-pendidikan li {
+            padding: 8px 0 8px 16px;
+            border-bottom: 1px solid #edf1f5;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .list-pendidikan li:last-child {
+            border-bottom: none;
+        }
+
+        .list-pendidikan li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--teal);
+        }
+
+        .list-pendidikan li .tahun {
+            font-size: 0.78rem;
+            color: #888;
+            display: block;
+        }
+
+        .tabel-skill {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .tabel-skill thead tr {
+            background-color: var(--biru-tua);
+            color: #fff;
+        }
+
+        .tabel-skill thead th {
+            padding: 9px 14px;
+            font-weight: 600;
+            font-size: 0.83rem;
+            letter-spacing: 0.3px;
+        }
+
+        .tabel-skill tbody tr:nth-child(even) {
+            background-color: var(--teal-muda);
+        }
+
+        .tabel-skill tbody td {
+            padding: 8px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--teks-utama);
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .level-mahir {
+            background: #d4f0ec;
+            color: #0a6b60;
+        }
+
+        .level-menengah {
+            background: #deeaf8;
+            color: #1a4f8a;
+        }
+
+        .level-dasar {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .thumbnail-video {
+
+            width: 100%;
+
+            border-radius: 12px;
+
+            display: block;
+
+            transition: .3s;
+
+        }
+
+        .thumbnail-video:hover {
+
+            transform: scale(1.02);
+
+        }
+
+        .galeri-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .galeri-item {
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #c8dce8, #b2d0c8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            color: #555;
+            text-align: center;
+            padding: 8px;
+        }
+
+        .galeri-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sidebar-card {
+            background: var(--putih);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-card h3 {
+            font-family: 'Lora', serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--biru-tua);
+            border-left: 3px solid var(--teal);
+            padding-left: 9px;
+            margin-bottom: 12px;
+        }
+
+        .sosmed-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--biru-sedang);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 7px 0;
+            border-bottom: 1px solid #edf1f5;
+            transition: color 0.2s;
+        }
+
+        .sosmed-link:hover {
+            color: var(--teal);
+        }
+
+        .sosmed-link:last-child {
+            border-bottom: none;
+        }
+
+        .sosmed-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .ig-icon {
+            background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: #fff;
+        }
+
+        .tw-icon {
+            background: #1da1f2;
+            color: #fff;
+        }
+
+        .li-icon {
+            background: #0077b5;
+            color: #fff;
+        }
+
+        .gh-icon {
+            background: #24292e;
+            color: #fff;
+        }
+
+        .info-kontak {
+            font-size: 0.85rem;
+            color: var(--teks-sekunder);
+            padding: 5px 0;
+            border-bottom: 1px solid #edf1f5;
+        }
+
+        .info-kontak:last-child {
+            border-bottom: none;
+        }
+
+        .info-kontak span {
+            font-weight: 600;
+            color: var(--teks-utama);
+        }
+
+        footer {
+            background: var(--biru-tua);
+            color: rgba(255, 255, 255, 0.75);
+            text-align: center;
+            padding: 18px;
+            font-size: 0.82rem;
+            margin-top: 10px;
+        }
+
+        footer strong {
+            color: #fff;
+        }
+
+        @media (max-width: 767px) {
+            #header-utama h1 {
+                font-size: 1.4rem;
+            }
+
+            .galeri-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .nama-besar {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header-utama">
+        <h1>&#10024; Personal Portfolio</h1>
+        <p class="tagline">Sistem Informasi &mdash; Universitas Amikom Yogyakarta</p>
+    </header>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation"
+                style="border-color:rgba(255,255,255,0.3);">
+                <span class="navbar-toggler-icon" style="filter:invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kerjasama.html">Kerja Sama</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="wrapper">
+        <div class="row g-0" style="gap:0;">
+            <div class="col-lg-8 pe-lg-3">
+                <div class="card-profil">
+                    <div class="d-flex align-items-center gap-3 flex-wrap mb-3">
+                        <img src="img/akbar.png" alt="Foto Profil" class="foto-profil">
+
+                        <div>
+                            <div class="nama-besar">Ali Akbar Rafsyandjani</div>
+                            <div class="badge-prodi">Sistem Informasi &bull; 2025</div>
+                            <div style="font-size:0.83rem; color:#777;">📍 Palembang, Indonesia</div>
+                        </div>
+                    </div>
+                    <p class="bio-text">
+                        Halo! Saya adalah mahasiswa <strong>Sistem Informasi</strong> di Universitas Amikom Yogyakarta
+                        yang antusias dalam dunia <em>web development</em> dan teknologi informasi.
+                        Saat ini saya sedang mendalami pengembangan aplikasi web berbasis
+                        <mark>HTML, CSS, JavaScript, dan PHP</mark> serta tertarik pada bidang
+                        desain antarmuka pengguna (UI/UX). Saya percaya bahwa teknologi yang baik
+                        harus mudah digunakan oleh semua orang, dan itulah yang mendorong saya untuk
+                        terus belajar dan berkarya di bidang ini.
+                    </p>
+                </div>
+
+                <!-- RIWAYAT PENDIDIKAN -->
+                <div class="section-card">
+                    <h2>Riwayat Pendidikan</h2>
+                    <ul class="list-pendidikan">
+                        <li>
+                            <strong>Universitas Amikom Yogyakarta</strong> &mdash; S1 Sistem Informasi
+                            <span class="tahun">2025 &ndash; Sekarang</span>
+                        </li>
+                        <li>
+                            <strong>SMA MUH 02 Karang Tengah</strong> &mdash; IPS
+                            <span class="tahun">2022 &ndash; 2025</span>
+                        </li>
+                        <li>
+                            <strong>SMP MUH 02 Karang Tengah</strong>
+                            <span class="tahun">2019 &ndash; 2022</span>
+                        </li>
+                        <li>
+                            <strong>SD MUH 048 Sumber Asri</strong>
+                            <span class="tahun">2013 &ndash; 2019</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="section-card">
+                    <h2>Bidang Keahlian &amp; Skill</h2>
+                    <div class="table-responsive">
+                        <table class="tabel-skill">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Bidang Keahlian</th>
+                                    <th>Tools / Teknologi</th>
+                                    <th>Level</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Web Front-end</td>
+                                    <td>HTML5, CSS3, Bootstrap</td>
+                                    <td><span class="level-badge level-menengah">Menengah</span></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Web Back-end</td>
+                                    <td>PHP, MySQL</td>
+                                    <td><span class="level-badge level-menengah">Menengah</span></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>JavaScript</td>
+                                    <td>Vanilla JS, jQuery</td>
+                                    <td><span class="level-badge level-menengah">Menengah</span></td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Desain UI</td>
+                                    <td>Figma, Canva</td>
+                                    <td><span class="level-badge level-menengah">Menengah</span></td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Version Control</td>
+                                    <td>Git, GitHub</td>
+                                    <td><span class="level-badge level-dasar">Dasar</span></td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>Microsoft Office</td>
+                                    <td>Word, Excel, PowerPoint</td>
+                                    <td><span class="level-badge level-menengah">Menengah</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- VIDEO YOUTUBE -->
+                <div class="section-card">
+                    <h2>Video</h2>
+                    <p style="font-size:0.85rem; color:#777; margin-bottom:12px;">
+                        Berikut video tutorial web development yang saya rekomendasikan sebagai referensi belajar.
+                    </p>
+                    <div class="video-wrapper">
+                        <!-- Video bebas dari YouTube (embedded) -->
+                        <div class="video-wrapper">
+
+                            <a href="https://youtu.be/OEhw6GqQDts" target="_blank">
+
+                                <img src="https://img.youtube.com/vi/OEhw6GqQDts/maxresdefault.jpg"
+                                    alt="Thumbnail Video" class="thumbnail-video">
+
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GALERI FOTO -->
+                <div class="section-card">
+                    <h2>Galeri Foto</h2>
+                    <div class="galeri-grid">
+                        <div class="galeri-item">
+                            <img src="img/konser.jpeg" class="foto-galeri" alt="Kegiatan Kampus">
+                            <p>
+                            </p>
+                        </div>
+                        <div class="galeri-item">
+                            <img src="img/malioboro.jpeg" class="foto-galeri" alt="Workshop">
+                            <p>
+                            </p>
+                        </div>
+                        <div class="galeri-item">
+                            <img src="img/tahunBaru.jpeg" class="foto-galeri" alt="Lomba">
+                            <p>
+                            </p>
+                        </div>
+                        <div class="galeri-item">
+                            <img src="img/uny.jpeg" class="foto-galeri" alt="Organisasi">
+                            <p>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- /col-lg-8 -->
+
+            <!-- SIDEBAR -->
+            <div class="col-lg-4 mt-3 mt-lg-0">
+
+                <!-- INFO KONTAK -->
+                <div class="sidebar-card">
+                    <h3>Informasi</h3>
+                    <div class="info-kontak">
+                        <span>Nama</span><br>Ali Akbar Rafsyandjani
+                    </div>
+                    <div class="info-kontak">
+                        <span>NIM</span><br>25.12.3623
+                    </div>
+                    <div class="info-kontak">
+                        <span>Kelas</span><br>SI-05
+                    </div>
+                    <div class="info-kontak">
+                        <span>Prodi</span><br>Sistem Informasi
+                    </div>
+                    <div class="info-kontak">
+                        <span>Universitas</span><br>Amikom Yogyakarta
+                    </div>
+                    <div class="info-kontak">
+                        <span>Email</span><br>a.akbar037@students.amikom.ac.id
+                    </div>
+                    <div class="info-kontak" style="border:none;">
+                        <span>Kota</span><br>Yogyakarta
+                    </div>
+                </div>
+
+                <!-- MEDIA SOSIAL -->
+                <div class="sidebar-card">
+                    <h3>Media Sosial</h3>
+                    <!-- Tautan absolut ke media sosial, buka di tab baru -->
+                    <a class="sosmed-link"
+                        href="https://www.instagram.com/rafsyandjanii?igsh=MXdtMG82eHl1Z3V0NA%3D%3D&utm_source=qr"
+                        target="_blank" rel="noopener noreferrer">
+                        <span class="sosmed-icon ig-icon">IG</span>
+                        Instagram
+                    </a>
+                    <a class="sosmed-link" href="https://www.tiktok.com/@rafsyandjani19" target="_blank"
+                        rel="noopener noreferrer">
+                        <span class="sosmed-icon gh-icon ">TI</span>
+                        Tiktok
+                    </a>
+                    <a class="sosmed-link"
+                        href="https://www.linkedin.com/in/ali-akbar-rafsyandjani-5496253ba?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+                        target="_blank" rel="noopener noreferrer">
+                        <span class="sosmed-icon li-icon">in</span>
+                        LinkedIn
+                    </a>
+
+                </div>
+
+                <!-- MINAT -->
+                <div class="sidebar-card">
+                    <h3>Minat &amp; Hobi</h3>
+                    <div style="display:flex; flex-wrap:wrap; gap:7px;">
+                        <span
+                            style="background:#deeaf8; color:#1a4f8a; border-radius:4px; padding:4px 10px; font-size:0.8rem;">🌐
+                            Web Dev</span>
+                        <span
+                            style="background:#d4f0ec; color:#0a6b60; border-radius:4px; padding:4px 10px; font-size:0.8rem;">🎨
+                            UI Design</span>
+                        <span
+                            style="background:#fef3c7; color:#92400e; border-radius:4px; padding:4px 10px; font-size:0.8rem;">📚
+                            Membaca</span>
+                        <span
+                            style="background:#ede9fe; color:#5b21b6; border-radius:4px; padding:4px 10px; font-size:0.8rem;">🎵
+                            Musik</span>
+                        <span
+                            style="background:#fce7f3; color:#9d174d; border-radius:4px; padding:4px 10px; font-size:0.8rem;">📸
+                            Fotografi</span>
+                        <span
+                            style="background:#d1fae5; color:#065f46; border-radius:4px; padding:4px 10px; font-size:0.8rem;">⚽
+                            Olahraga</span>
+                    </div>
+                </div>
+
+                <!-- SERTIFIKAT -->
+                <div class="sidebar-card">
+                    <h3>Sertifikat</h3>
+                    <ul style="list-style:none; padding:0; margin:0;">
+                        <li
+                            style="font-size:0.85rem; padding:6px 0; border-bottom:1px solid #edf1f5; color:var(--teks-sekunder);">
+                            🏅 <span style="color:var(--teks-utama); font-weight:600;">Tournament Free Fire</span><br>
+                            <span style="font-size:0.75rem; margin-left:22px;">FREE FIRE &bull; 2020</span>
+                        </li>
+                        <li
+                            style="font-size:0.85rem; padding:6px 0; border-bottom:1px solid #edf1f5; color:var(--teks-sekunder);">
+                            🏅 <span style="color:var(--teks-utama); font-weight:600;"> Bootstrap 5 Fundamentals</span><br>
+                            <span style="font-size:0.75rem; margin-left:22px;">Udemy &bull; 2025</span>
+                        </li>
+                          <li
+                            style="font-size:0.85rem; padding:6px 0; border-bottom:1px solid #edf1f5; color:var(--teks-sekunder);">
+                            🏅 <span style="color:var(--teks-utama); font-weight:600;">Web Design Dasar</span><br>
+                            <span style="font-size:0.75rem; margin-left:22px;">Dicoding &bull; 2025</span>
+                        </li>
+                         <li
+                            style="font-size:0.85rem; padding:6px 0; border-bottom:1px solid #edf1f5; color:var(--teks-sekunder);">
+                            🏅 <span style="color:var(--teks-utama); font-weight:600;"> Microsoft Office Specialist</span><br>
+                            <span style="font-size:0.75rem; margin-left:22px;">Microsoft &bull; 2025</span>
+                        </li>
+                        
+                    </ul>
+                </div>
+
+            </div><!-- /sidebar -->
+        </div><!-- /row -->
+    </div><!-- /wrapper -->
+
+    <!-- FOOTER -->
+    <footer>
+        <strong>&copy; 2026 Ali Akbar Rafsyandjani</strong> &mdash;
+        Sistem Informasi, Universitas Amikom Yogyakarta<br>
+        <span style="font-size:0.75rem; opacity:0.7; margin-top:4px; display:block;">
+            Dibuat untuk memenuhi tugas UTS mata kuliah Pengenalan Perancangan Web
+        </span>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
